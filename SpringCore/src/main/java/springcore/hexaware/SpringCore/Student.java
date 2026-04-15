@@ -1,12 +1,27 @@
 package springcore.hexaware.SpringCore;
 
+import java.util.Map;
+
 public class Student {
 	
 	private int sid;
 	private String sname;
 	private Department sdept;
+	private Map<String, Integer> marks;
+
+    // Setter is required for property injection
+    public void setMarks(Map<String, Integer> marks) {
+        this.marks = marks;
+    }
 	
 	public Student() {}
+	
+	public Student(int sid, String sname, Department sdept) {
+	    this.sid = sid;
+	    this.sname = sname;
+	    this.sdept = sdept;
+	}
+
 
 	public int getSid() {
 		return sid;
@@ -34,8 +49,10 @@ public class Student {
 
 	@Override
 	public String toString() {
-		return "Student [sid=" + sid + ", sname=" + sname + ", sdept=" + sdept + "]";
+		return "Student [sid=" + sid + ", sname=" + sname + ", sdept=" + sdept + ", marks=" + marks + "]";
 	}
+
+
 	
 	
 	

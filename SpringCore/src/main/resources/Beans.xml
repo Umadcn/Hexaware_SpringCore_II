@@ -1,24 +1,117 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<beans xmlns = "http://www.springframework.org/schema/beans"
-   xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
-   xsi:schemaLocation = "http://www.springframework.org/schema/beans
-   http://www.springframework.org/schema/beans/spring-beans-3.0.xsd">
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="
+       http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+       http://www.springframework.org/schema/context
+       http://www.springframework.org/schema/context/spring-context.xsd">
+
+    <!-- IMPORTANT -->
+    <context:annotation-config/>
+
+    <!-- ADD THESE -->
+    <bean id="engine" class="springcore.hexaware.SpringCore.Engine" lazy-init="true"/>
+    <bean id="car" class="springcore.hexaware.SpringCore.Car" lazy-init="true"/>
+
+   <bean id="itemSingleton" class="springcore.hexaware.SpringCore.Item" scope="singleton" lazy-init="true"/>
+
+    <bean id="itemPrototype" class="springcore.hexaware.SpringCore.Item" scope="prototype" lazy-init="true"/>
+    
+    
+    <bean id="myServer" class="springcore.hexaware.SpringCore.CloudServer" 
+          init-method="bootUp" 
+          destroy-method="shutDown" lazy-init="true">
+          
+        <property name="serverId" value="SRV-AWS-908" />
+        <property name="region" value="ap-south-1" />
+        
+    </bean>
+    
+    
+    <bean id="annotatedServer" class="springcore.hexaware.SpringCore.CloudServer">
+        <property name="serverId" value="SRV-ANNO-505" />
+        <property name="region" value="ap-south-1" />
+    </bean>
+    
+    
+    
+    
+    
+    
+<!-- Outer Bean -->
+<bean id="myPhone" class="springcore.hexaware.SpringCore.MobilePhone">
+    <property name="model" value="iPhone 17 pro max" />
+    
+    <!-- Inner Bean using Nested Class Syntax -->
+    <property name="sim">
+        <!-- Note the $ symbol below -->
+        <bean class="springcore.hexaware.SpringCore.MobilePhone$SimCard">
+            <property name="network" value="Airtel 4G" />
+        </bean>
+    </property>
+</bean>
    
    
    <bean id = "emp1" class="springcore.hexaware.SpringCore.Employee">
    <property name="empid" value="101"/>
    <property name="empname" value="Ajay"/>
    <property name="salary" value="100000"/>
- 
+   <property name="projects">
+        <list>
+            <value>SurveyMS</value>
+            <value>AMS</value>
+            <value>LMS</value>
+            <value>ERP</value>
+        </list>
+    </property>
+
    </bean>
+   
    
    <bean id = "emp2" class="springcore.hexaware.SpringCore.Employee">
    <property name="empid" value="102"/>
    <property name="empname" value="John"/>
    <property name="salary" value="500000"/>
+   <property name="projects">
+            <set>
+                <value>admin@example</value>
+                <value>support@example.com</value>
+                <value>manager@example.com</value>
+                <!-- Duplicates will be automatically merged/ignored by the Set -->
+                <value>admin@example.com</value> 
+            </set>
+        </property>
  
    </bean>
+   
+      <bean id = "emp3" class="springcore.hexaware.SpringCore.Employee">
+   <constructor-arg index="0" value="103"/>
+   <constructor-arg index="1" value="Vinay"/>
+   <constructor-arg index="2" value="2000000"/>
+   <constructor-arg index="3">
+        <list>
+            <value>Project A</value>
+            <value>Project B</value>
+        </list>
+    </constructor-arg>
+   </bean>
+   
+      <bean id="emp4" class="springcore.hexaware.SpringCore.Employee">
+   <property name="empid" value="102"/>
+   <property name="empname" value="John"/>
+   <property name="salary" value="500000"/>
+    <property name="projects">
+        <list>
+            <value>SurveyMS</value>
+            <value>AMS</value>
+            <value>LMS</value>
+            <value>ERP</value>
+        </list>
+    </property>
+</bean>
    
      <bean id="dept1" class="springcore.hexaware.SpringCore.Department">
     <property name="deptid" value="1111" />
@@ -26,15 +119,48 @@
     <property name="empobj" ref="emp1" />
 	</bean>
 	
+	<bean id="dept2" class="springcore.hexaware.SpringCore.Department">
+ 
+   <constructor-arg index="0" value="1101"/>
+   <constructor-arg index="1" value="HR"/>
+   <constructor-arg index="2" ref="emp3"/>
+   
+	</bean>
+	
 	<bean id = "stud1" class="springcore.hexaware.SpringCore.Student">
    <property name="sid" value="101"/>
    <property name="sname" value="Abi"/>
    <property name="sdept" ref="dept1"/>
+   <property name="marks">
+        <map>
+            <!-- Correct syntax with spaces between attributes -->
+            <entry key="DBS" value="90" />
+            <entry key="OS" value="85" />
+            <entry key="JAVA" value="95" />
+        </map>
+    </property>
  
    </bean>
 
 
+	<bean id = "stud2" class="springcore.hexaware.SpringCore.Student">
+ 
+   <constructor-arg index="0" value="102"/>
+   <constructor-arg index="1" value="Ben"/>
+   <constructor-arg index="2" ref="dept2"/>
+   <property name="marks">
+        <map>
+            <!-- Correct syntax with spaces between attributes -->
+            <entry key="DBS" value="90" />
+            <entry key="OS" value="85" />
+            <entry key="JAVA" value="95" />
+        </map>
+    </property>
+ 
+   </bean>
+   
 
+	
    
    
 </beans>
